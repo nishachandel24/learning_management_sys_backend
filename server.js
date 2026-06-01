@@ -43,10 +43,6 @@ app.use(
     enrollmentRoutes
 );
 
-app.use(notFound);
-
-app.use(errorHandler); 
-
 app.get("/", (req, res) => {
 
     res.json({
@@ -54,6 +50,10 @@ app.get("/", (req, res) => {
     });
 
 });
+
+app.use(notFound);
+
+app.use(errorHandler); 
 
 const PORT = process.env.PORT || 4000;
 
